@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0F1115;
+    color: #E8DCC4;
+    overflow-x: hidden;
+  }
+}
+
+/* 原生模态弹窗防穿透滚动（遵循现代 Web 最佳实践） */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(8, 9, 12, 0.78);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* 古堡手札羊皮纸微纹理 */
+.parchment-surface {
+  background-color: #E8DCC4;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(212, 195, 163, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(185, 162, 122, 0.35) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 77, 62, 0.025) 0px,
+      rgba(90, 77, 62, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  color: #1E1915;
+}
+
+/* 暗夜羊皮纸（用于深色卡片内衬） */
+.walnut-card {
+  background: linear-gradient(165deg, rgba(33, 28, 26, 0.96) 0%, rgba(21, 19, 18, 0.98) 100%);
+  border: 1px solid rgba(217, 155, 67, 0.24);
+}
+
+/* 火漆印章盖印动效 */
+@keyframes wax-stamp-drop {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-18deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-7deg);
+  }
+  80% {
+    transform: scale(1.04) rotate(-9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.animate-wax-stamp {
+  animation: wax-stamp-drop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 烛火微曳动画 */
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+}
+
+.animate-candle-flicker {
+  animation: candle-flicker 3.2s ease-in-out infinite;
+}
+
+/* 飘雪微动画 */
+@keyframes snowfall-drift {
+  0% {
+    transform: translateY(-6px) translateX(0px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(14px) translateX(-6px);
+    opacity: 0.15;
+  }
+}
+
+.animate-snow-drift {
+  animation: snowfall-drift 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wax-stamp,
+  .animate-candle-flicker,
+  .animate-snow-drift,
+  .animate-shake {
+    animation: none !important;
+  }
+}
+
+/* 自定义深色滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1B1817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5A4D3E;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D99B43;
+}
